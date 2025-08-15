@@ -5,6 +5,12 @@ import { Kafka, Producer } from 'kafkajs';
 export class AuditProducer implements OnModuleInit {
   private producer: Producer;
 
+  /**
+   * Initializes the Kafka producer on module start.
+   * Creates a Kafka client and producer instance, and connects to the Kafka broker.
+   *
+   * @returns Promise<void>
+   */
   async onModuleInit() {
     const kafka = new Kafka({
       clientId: 'auth-service',

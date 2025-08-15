@@ -14,6 +14,12 @@ import { AuditModule } from 'src/audit/audit.module';
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
+      /**
+       * Configures the JWT module using the provided configuration service.
+       *
+       * @param {ConfigService} configService - The configuration service.
+       * @returns {JwtModuleOptions} The JWT module configuration options.
+       */
       useFactory: (configService: ConfigService) => ({
         secret: configService.get<string>('JWT_SECRET'),
         signOptions: { expiresIn: '5m' },
