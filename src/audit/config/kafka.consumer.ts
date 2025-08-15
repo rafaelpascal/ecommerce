@@ -20,7 +20,7 @@ export class AuditConsumer implements OnModuleInit {
     await consumer.run({
       eachMessage: async ({ message }: EachMessagePayload) => {
         if (!message.value) {
-          console.warn('Received message with null value, skipping...');
+          console.log('Received message with null value, skipping...');
           return;
         }
 
